@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOW END LAB · 四弦贝斯指板道场</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-header">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">4S</div>
+        <div>
+          <h1 class="brand-title">LOW END LAB</h1>
+          <p class="brand-sub">四弦贝斯指板道场 · E A D G</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="练习与游戏模式">
+        <button type="button" class="mode-tab is-active" data-mode="campaign">闯关路线</button>
+        <button type="button" class="mode-tab" data-mode="sniper">极速找音</button>
+        <button type="button" class="mode-tab" data-mode="rush">音符防线</button>
+        <button type="button" class="mode-tab" data-mode="spy">看位识音</button>
+        <button type="button" class="mode-tab" data-mode="octave">八度律动</button>
+        <button type="button" class="mode-tab" data-mode="chord">和弦分解</button>
+        <button type="button" class="mode-tab" data-mode="arpeggio">琶音训练</button>
+        <button type="button" class="mode-tab" data-mode="scale">音阶跑动</button>
+        <button type="button" class="mode-tab" data-mode="explore">自由探索</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="profile-pill" id="profile-pill" title="当前贝斯手等级与连击记录">
+          <span class="level-tag" id="hud-level">Lv.1 空弦学徒</span>
+          <span class="xp-text" id="hud-xp">0 XP</span>
+          <span class="streak-text" id="hud-daily-streak">0天</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="静音开关 (M)" title="静音开关 (M)">
+          <span id="mute-icon">🔊</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="练习设置" aria-expanded="false">
+          ⚙ 设置
+        </button>
+      </div>
+    </header>
+
+    <div class="settings-popover" id="settings-popover" hidden>
+      <div class="settings-head">
+        <h2>指板与练习设定</h2>
+        <button type="button" class="text-btn" id="btn-close-settings">完成</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="setting-row">
+          <span class="setting-label">自由模式把位范围</span>
+          <div class="segmented" data-pref="fretRange">
+            <button type="button" data-val="0-5">0–5品</button>
+            <button type="button" data-val="0-12">0–12品</button>
+            <button type="button" data-val="0-15">全15品</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">音符集合</span>
+          <div class="segmented" data-pref="noteSet">
+            <button type="button" data-val="natural">自然音 (7音)</button>
+            <button type="button" data-val="chromatic">全半音 (12音)</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">升降记号显示</span>
+          <div class="segmented" data-pref="accidentalPref">
+            <button type="button" data-val="sharp">升号 #</button>
+            <button type="button" data-val="flat">降号 b</button>
+            <button type="button" data-val="both">双标 #/b</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">音符标注模式</span>
+          <div class="segmented" data-pref="noteDisplay">
+            <button type="button" data-val="both">音名+唱名</button>
+            <button type="button" data-val="letter">仅音名</button>
+            <button type="button" data-val="solfege">仅唱名</button>
+          </div>
+        </div>
+
+        <label class="setting-toggle">
+          <input type="checkbox" id="pref-show-staff" />
+          <span>显示五线谱 (低音谱号)</span>
+        </label>
+
+        <label class="setting-toggle">
+          <input type="checkbox" id="pref-specify-string" />
+          <span>极速找音指定具体琴弦（更贴近真实按弦）</span>
+        </label>
+
+        <label class="setting-toggle">
+          <input type="checkbox" id="pref-fret-guides" />
+          <span>指板记号品显示辅助音名（空弦/3/5/7/12）</span>
+        </label>
+
+        <div class="setting-row">
+          <label class="setting-label" for="pref-volume">贝斯音量</label>
+          <input type="range" id="pref-volume" min="0" max="1" step="0.05" value="0.8" />
+        </div>
+      </div>
+
+      <div class="settings-foot">
+        <button type="button" class="danger-link" id="btn-reset-progress">清空熟练度记录</button>
+      </div>
+    </div>
+
+    <main class="studio-main">
+      <!-- Dynamic Mode Stage & HUD -->
+      <section class="stage-panel" id="stage-panel" aria-live="polite"></section>
+
+      <!-- Centerpiece: Realistic 4-String Rosewood Bass Fretboard -->
+      <section class="fretboard-stage">
+        <div class="fretboard-toolbar">
+          <span class="neck-orientation-note" id="neck-orientation-note">标准四弦调音 · 从上到下：1弦 G → 4弦 E（右手弹奏视角）</span>
+          <div class="toolbar-quick-pills" id="toolbar-quick-pills">
+            <div class="view-preset-group" role="group" aria-label="指板视角预设">
+              <button type="button" class="preset-btn is-selected" data-view-preset="3d">立体 3D</button>
+              <button type="button" class="preset-btn" data-view-preset="player">低头实弹 (E在上)</button>
+              <button type="button" class="preset-btn" data-view-preset="flat">平面</button>
+            </div>
+            <button type="button" class="mini-pill-btn" id="btn-toggle-angle-drawer" aria-expanded="false">↻ 调角度</button>
+            <button type="button" class="mini-pill-btn is-active" id="btn-toggle-staff" aria-pressed="true">𝄞 五线谱</button>
+            <span class="range-badge" id="active-range-badge">范围：0–12 品</span>
+            <button type="button" class="mini-pill-btn" id="btn-replay-sound" title="重播提示音 (Space)">♪ 重播音高</button>
+          </div>
+        </div>
+
+        <div class="angle-drawer" id="angle-drawer" hidden>
+          <label class="angle-slider-item">
+            <span>俯仰 <strong id="val-tilt-x">22°</strong></span>
+            <input type="range" id="slider-tilt-x" min="0" max="42" step="1" value="22" />
+          </label>
+          <label class="angle-slider-item">
+            <span>侧偏 <strong id="val-yaw-y">-8°</strong></span>
+            <input type="range" id="slider-yaw-y" min="-22" max="22" step="1" value="-8" />
+          </label>
+          <label class="angle-slider-item">
+            <span>抱琴斜角 <strong id="val-roll-z">-2°</strong></span>
+            <input type="range" id="slider-roll-z" min="-8" max="8" step="0.5" value="-2" />
+          </label>
+          <label class="angle-check-item">
+            <input type="checkbox" id="chk-flip-strings" />
+            <span>E 弦在上（低头视角）</span>
+          </label>
+          <button type="button" class="mini-pill-btn" id="btn-reset-angle">重置默认</button>
+        </div>
+
+        <div class="fretboard-scroll-frame">
+          <div id="fretboard-root"></div>
+        </div>
+      </section>
+
+      <!-- Contextual Bottom Deck: Note Spy Keypad or Memory Tip Bar -->
+      <section class="bottom-deck" id="bottom-deck"></section>
+    </main>
+
+    <!-- End-of-Round Summary Modal -->
+    <dialog class="summary-dialog" id="summary-dialog">
+      <div class="summary-card" id="summary-content"></div>
+    </dialog>
+  </div>
+
+  <script type="module" src="./src/ui/app.mjs"></script>
+</body>
+</html>

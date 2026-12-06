@@ -1,0 +1,10 @@
+{
+  "name": "low-end-lab",
+  "version": "1.0.0",
+  "description": "4-string bass fretboard memorization game",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
